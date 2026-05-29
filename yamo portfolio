@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Yamo | Content Creation & Creative Production</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+--bg:#0a0c12;
+--bg2:#12141c;
+--card:#181b26;
+--main:#ff7b29;
+--main2:#ff9d5c;
+--text:#f0f1f5;
+--sub:#8b92a8;
+--border:rgba(255,255,255,.06);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+font-family:'Inter','Cairo',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+line-height:1.6;
+}
+
+body.arabic-mode{
+font-family:'Cairo','Inter',sans-serif;
+direction:rtl;
+}
+
+body.arabic-mode .lang-toggle{
+left:auto;
+right:18px;
+}
+
+body.arabic-mode .nav-links a::after{
+left:auto;
+right:0;
+}
+
+body.arabic-mode .step{
+flex-direction:row-reverse;
+}
+
+body.arabic-mode .price-card ul{
+text-align:right;
+}
+
+body.arabic-mode .price-card li{
+flex-direction:row-reverse;
+}
+
+body.arabic-mode .overlay span{
+letter-spacing:0;
+}
+
+body.arabic-mode .section-title span{
+letter-spacing:0;
+}
+
+body.arabic-mode .hero::before{
+right:auto;
+left:-150px;
+}
+
+body.arabic-mode .hero::after{
+left:auto;
+right:-80px;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+.container{
+width:min(1200px,92%);
+margin:auto;
+}
+
+/* ===== LANGUAGE TOGGLE ===== */
+.lang-toggle{
+position:fixed;
+top:18px;
+left:18px;
+z-index:10000;
+display:flex;
+gap:6px;
+padding:4px;
+background:rgba(255,255,255,.04);
+border:1px solid var(--border);
+border-radius:12px;
+backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
+}
+
+.lang-toggle button{
+padding:7px 14px;
+border-radius:9px;
+border:none;
+background:transparent;
+color:var(--sub);
+font-weight:700;
+font-size:.78rem;
+cursor:pointer;
+transition:all .25s ease;
+letter-spacing:.02em;
+}
+
+.lang-toggle button.active{
+background:linear-gradient(135deg,var(--main),var(--main2));
+color:white;
+box-shadow:0 4px 15px rgba(255,123,41,.25);
+}
+
+.lang-toggle button:hover:not(.active){
+color:var(--text);
+background:rgba(255,255,255,.05);
+}
+
+/* ===== NAV ===== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:999;
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+background:rgba(10,12,18,.85);
+border-bottom:1px solid var(--border);
+transition:all .3s ease;
+}
+
+.nav-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 0;
+}
+
+.logo{
+font-size:1.8rem;
+font-weight:900;
+color:var(--main);
+letter-spacing:-1px;
+}
+
+.nav-links{
+display:flex;
+gap:28px;
+list-style:none;
+}
+
+.nav-links a{
+color:var(--sub);
+transition:.3s;
+font-weight:600;
+font-size:.92rem;
+position:relative;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+bottom:-4px;
+left:0;
+width:0;
+height:2px;
+background:linear-gradient(90deg,var(--main),var(--main2));
+transition:width .3s ease;
+border-radius:2px;
+}
+
+.nav-links a:hover{
+color:var(--main);
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+/* Mobile hamburger */
+.mobile-menu-btn{
+display:none;
+background:none;
+border:none;
+color:var(--text);
+font-size:1.4rem;
+cursor:pointer;
+padding:8px;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+padding-top:80px;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:600px;
+height:600px;
+background:radial-gradient(circle,var(--main),transparent 65%);
+opacity:.06;
+top:-150px;
+right:-150px;
+border-radius:50%;
+}
+
+.hero::after{
+content:'';
+position:absolute;
+width:300px;
+height:300px;
+background:radial-gradient(circle,var(--main2),transparent 65%);
+opacity:.04;
+bottom:-80px;
+left:-80px;
+border-radius:50%;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+text-align:center;
+max-width:900px;
+margin:0 auto;
+}
+
+.badge{
+display:inline-flex;
+gap:8px;
+align-items:center;
+padding:10px 22px;
+background:rgba(255,123,41,.08);
+border:1px solid rgba(255,123,41,.18);
+border-radius:100px;
+color:var(--main);
+margin-bottom:28px;
+font-weight:700;
+font-size:.9rem;
+backdrop-filter:blur(8px);
+}
+
+.badge i{
+font-size:.85rem;
+}
+
+.hero h1{
+font-size:clamp(2.2rem,6vw,4.2rem);
+line-height:1.15;
+margin-bottom:22px;
+font-weight:900;
+letter-spacing:-1.5px;
+}
+
+.hero h1 span{
+color:var(--main);
+}
+
+.hero p{
+max-width:640px;
+margin:auto;
+font-size:clamp(1rem,2.5vw,1.15rem);
+line-height:1.8;
+color:var(--sub);
+}
+
+.hero-buttons{
+margin-top:36px;
+display:flex;
+justify-content:center;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:14px;
+font-weight:700;
+transition:all .3s ease;
+display:inline-flex;
+align-items:center;
+gap:10px;
+font-size:.95rem;
+border:none;
+cursor:pointer;
+}
+
+.btn-main{
+background:linear-gradient(135deg,var(--main),var(--main2));
+color:white;
+box-shadow:0 8px 28px rgba(255,123,41,.2);
+}
+
+.btn-main:hover{
+transform:translateY(-3px);
+box-shadow:0 14px 36px rgba(255,123,41,.3);
+}
+
+.btn-outline{
+border:1.5px solid rgba(255,255,255,.12);
+color:var(--text);
+background:rgba(255,255,255,.02);
+}
+
+.btn-outline:hover{
+background:rgba(255,255,255,.08);
+border-color:rgba(255,255,255,.2);
+}
+
+/* ===== SECTIONS ===== */
+
+section{
+padding:100px 0;
+position:relative;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title span{
+color:var(--main);
+font-weight:700;
+display:block;
+margin-bottom:10px;
+font-size:.9rem;
+text-transform:uppercase;
+letter-spacing:1.5px;
+}
+
+.section-title h2{
+font-size:clamp(1.8rem,4.5vw,2.6rem);
+margin-bottom:14px;
+font-weight:800;
+letter-spacing:-.5px;
+}
+
+.section-title p{
+max-width:600px;
+margin:auto;
+color:var(--sub);
+line-height:1.8;
+font-size:1rem;
+}
+
+/* ===== SERVICES ===== */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:32px;
+border-radius:20px;
+border:1px solid var(--border);
+transition:all .35s ease;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(90deg,var(--main),var(--main2));
+opacity:0;
+transition:opacity .3s ease;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:rgba(255,123,41,.2);
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+.card:hover::before{
+opacity:1;
+}
+
+.card i{
+font-size:1.6rem;
+color:var(--main);
+margin-bottom:18px;
+width:48px;
+height:48px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,123,41,.08);
+border-radius:12px;
+}
+
+.card h3{
+margin-bottom:12px;
+font-size:1.15rem;
+font-weight:700;
+}
+
+.card p{
+color:var(--sub);
+line-height:1.7;
+font-size:.92rem;
+}
+
+/* ===== WORKFLOW ===== */
+
+.timeline{
+display:grid;
+gap:16px;
+max-width:900px;
+margin:0 auto;
+}
+
+.step{
+display:flex;
+gap:18px;
+background:var(--card);
+padding:22px 26px;
+border-radius:18px;
+border:1px solid var(--border);
+align-items:flex-start;
+transition:all .3s ease;
+}
+
+.step:hover{
+border-color:rgba(255,123,41,.15);
+}
+
+.step-number{
+min-width:52px;
+height:52px;
+background:linear-gradient(135deg,var(--main),var(--main2));
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:900;
+font-size:1.1rem;
+box-shadow:0 6px 20px rgba(255,123,41,.2);
+}
+
+.step h3{
+margin-bottom:6px;
+font-size:1.05rem;
+font-weight:700;
+}
+
+.step p{
+color:var(--sub);
+line-height:1.7;
+font-size:.92rem;
+}
+
+/* ===== DEPARTMENTS ===== */
+
+.departments{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.department{
+background:var(--card);
+padding:28px;
+border-radius:18px;
+border:1px solid var(--border);
+transition:all .3s ease;
+}
+
+.department:hover{
+border-color:rgba(255,123,41,.15);
+}
+
+.department h3{
+margin-bottom:10px;
+color:var(--main);
+font-size:1.1rem;
+font-weight:800;
+}
+
+.department p{
+line-height:1.7;
+color:var(--sub);
+font-size:.92rem;
+}
+
+/* ===== PORTFOLIO ===== */
+
+.portfolio{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.project{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+height:320px;
+}
+
+.project img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .6s ease;
+}
+
+.project:hover img{
+transform:scale(1.08);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.4) 50%,transparent 100%);
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:28px;
+}
+
+.overlay span{
+color:var(--main);
+margin-bottom:6px;
+font-size:.85rem;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:1px;
+}
+
+.overlay h3{
+font-size:1.15rem;
+font-weight:700;
+}
+
+/* ===== PRICING ===== */
+
+.pricing{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.price-card{
+background:var(--card);
+padding:36px 28px;
+border-radius:24px;
+border:1px solid var(--border);
+text-align:center;
+transition:all .35s ease;
+position:relative;
+overflow:hidden;
+}
+
+.price-card:hover{
+transform:translateY(-6px);
+border-color:rgba(255,123,41,.2);
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+.price-card.featured{
+border-color:rgba(255,123,41,.3);
+}
+
+.price-card.featured::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(90deg,var(--main),var(--main2));
+}
+
+.price-card h3{
+font-size:1.3rem;
+margin-bottom:8px;
+font-weight:800;
+}
+
+.price{
+font-size:2.6rem;
+font-weight:900;
+color:var(--main);
+margin:16px 0;
+}
+
+.price-card p{
+color:var(--sub);
+line-height:1.7;
+margin-bottom:22px;
+font-size:.92rem;
+}
+
+.price-card ul{
+list-style:none;
+text-align:left;
+display:grid;
+gap:10px;
+margin-bottom:28px;
+}
+
+.price-card li{
+color:var(--sub);
+font-size:.9rem;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.price-card li::before{
+content:'\f00c';
+font-family:'Font Awesome 6 Free';
+font-weight:900;
+color:var(--main);
+font-size:.75rem;
+}
+
+/* ===== TESTIMONIALS ===== */
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.testimonial{
+background:var(--card);
+padding:28px;
+border-radius:20px;
+border:1px solid var(--border);
+transition:all .3s ease;
+}
+
+.testimonial:hover{
+border-color:rgba(255,123,41,.15);
+}
+
+.testimonial p{
+line-height:1.8;
+color:var(--sub);
+margin-bottom:18px;
+font-size:.95rem;
+}
+
+.testimonial h4{
+color:var(--main);
+font-size:1rem;
+font-weight:700;
+}
+
+/* ===== CONTACT ===== */
+
+.contact-box{
+background:var(--card);
+padding:50px 40px;
+border-radius:28px;
+border:1px solid var(--border);
+text-align:center;
+max-width:800px;
+margin:0 auto;
+}
+
+.contact-box h2{
+font-size:clamp(1.6rem,4vw,2.2rem);
+margin-bottom:16px;
+font-weight:800;
+}
+
+.contact-box p{
+max-width:560px;
+margin:auto;
+line-height:1.8;
+color:var(--sub);
+margin-bottom:30px;
+font-size:.95rem;
+}
+
+.contact-links{
+display:flex;
+justify-content:center;
+gap:14px;
+flex-wrap:wrap;
+}
+
+.contact-links a{
+padding:14px 28px;
+border-radius:14px;
+background:rgba(255,123,41,.08);
+border:1px solid rgba(255,123,41,.18);
+transition:all .3s ease;
+font-weight:700;
+font-size:.95rem;
+display:inline-flex;
+align-items:center;
+gap:10px;
+}
+
+.contact-links a:hover{
+background:var(--main);
+color:white;
+transform:translateY(-2px);
+box-shadow:0 8px 24px rgba(255,123,41,.25);
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+padding:30px 0;
+border-top:1px solid var(--border);
+text-align:center;
+color:var(--sub);
+margin-top:60px;
+font-size:.9rem;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media(max-width:768px){
+
+.lang-toggle{
+top:14px;
+left:14px;
+}
+
+body.arabic-mode .lang-toggle{
+left:auto;
+right:14px;
+}
+
+.nav-links{
+display:none;
+}
+
+.mobile-menu-btn{
+display:block;
+}
+
+.hero{
+padding-top:100px;
+min-height:auto;
+padding-bottom:60px;
+}
+
+.hero h1{
+font-size:2rem;
+line-height:1.2;
+}
+
+.hero p{
+font-size:.95rem;
+line-height:1.7;
+}
+
+.hero-buttons{
+flex-direction:column;
+align-items:center;
+gap:12px;
+}
+
+.btn{
+width:100%;
+max-width:280px;
+justify-content:center;
+padding:14px 24px;
+}
+
+section{
+padding:60px 0;
+}
+
+.section-title{
+margin-bottom:40px;
+}
+
+.section-title h2{
+font-size:1.6rem;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.card{
+padding:26px;
+}
+
+.step{
+padding:18px 20px;
+gap:14px;
+}
+
+.step-number{
+min-width:44px;
+height:44px;
+font-size:1rem;
+}
+
+.departments{
+grid-template-columns:1fr;
+}
+
+.portfolio{
+grid-template-columns:1fr;
+}
+
+.project{
+height:260px;
+}
+
+.pricing{
+grid-template-columns:1fr;
+}
+
+.price-card{
+padding:30px 24px;
+}
+
+.price{
+font-size:2.2rem;
+}
+
+.testimonials{
+grid-template-columns:1fr;
+}
+
+.contact-box{
+padding:36px 24px;
+border-radius:22px;
+}
+
+.contact-links{
+flex-direction:column;
+align-items:center;
+}
+
+.contact-links a{
+width:100%;
+max-width:260px;
+justify-content:center;
+}
+
+}
+
+@media(max-width:480px){
+
+.hero h1{
+font-size:1.7rem;
+}
+
+.section-title h2{
+font-size:1.4rem;
+}
+
+.card{
+padding:22px;
+}
+
+.card h3{
+font-size:1.05rem;
+}
+
+.step h3{
+font-size:1rem;
+}
+
+.price-card h3{
+font-size:1.15rem;
+}
+
+.price{
+font-size:2rem;
+}
+
+}
+
+/* Scroll animations */
+@keyframes fadeInUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.card, .step, .department, .project, .price-card, .testimonial, .contact-box{
+animation:fadeInUp .6s ease forwards;
+}
+
+</style>
+<base target="_blank">
+</head>
+
+<body>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="active" onclick="setLang('en')" id="btn-en">EN</button>
+  <button onclick="setLang('ar')" id="btn-ar">AR</button>
+</div>
+
+<nav>
+<div class="container nav-inner">
+<div class="logo">Yamo</div>
+<ul class="nav-links">
+<li><a href="#services" data-key="nav-services">Services</a></li>
+<li><a href="#workflow" data-key="nav-workflow">Workflow</a></li>
+<li><a href="#departments" data-key="nav-departments">Departments</a></li>
+<li><a href="#portfolio" data-key="nav-portfolio">Portfolio</a></li>
+<li><a href="#pricing" data-key="nav-pricing">Pricing</a></li>
+<li><a href="#contact" data-key="nav-contact">Contact</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+  <i class="fa-solid fa-bars"></i>
+</button>
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div class="badge">
+<i class="fa-solid fa-bolt"></i>
+<span data-key="hero-badge">Content Production & Social Media Management Company</span>
+</div>
+
+<h1>
+<span data-key="hero-title-1">We create content that</span> <span data-key="hero-title-2">catches attention</span><br>
+<span data-key="hero-title-3">and makes</span> <span data-key="hero-title-4">impact</span>
+</h1>
+
+<p data-key="hero-desc">
+Yamo is a company specialized in digital content creation, creative production, and social media management. We help individuals and brands turn their ideas into professional content that attracts audiences and achieves real reach.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#contact" class="btn btn-main">
+<i class="fa-brands fa-whatsapp"></i>
+<span data-key="hero-btn-start">Start Your Project</span>
+</a>
+
+<a href="#portfolio" class="btn btn-outline">
+<i class="fa-solid fa-play"></i>
+<span data-key="hero-btn-watch">View Our Work</span>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-title">
+<span data-key="services-label">Our Services</span>
+<h2 data-key="services-title">Integrated Digital Solutions</h2>
+<p data-key="services-desc">
+We provide professional services that help brands and content creators build a strong presence and achieve real results.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<i class="fa-solid fa-video"></i>
+<h3 data-key="service-video">Video Production</h3>
+<p data-key="service-video-desc">Producing short and long videos with professional quality suitable for modern platforms.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-pen"></i>
+<h3 data-key="service-script">Script Writing</h3>
+<p data-key="service-script-desc">Writing marketing and creative scripts that match the brand identity and target audience.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-scissors"></i>
+<h3 data-key="service-edit">Professional Editing</h3>
+<p data-key="service-edit-desc">Fast and modern editing with attractive effects and transitions suitable for social media.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-hashtag"></i>
+<h3 data-key="service-social">Social Media Management</h3>
+<p data-key="service-social-desc">Managing pages and creating a comprehensive content plan for publishing and engagement.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-bullhorn"></i>
+<h3 data-key="service-ads">Paid Advertising</h3>
+<p data-key="service-ads-desc">Launching and managing advertising campaigns to achieve the best reach and results.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-palette"></i>
+<h3 data-key="service-brand">Visual Identity</h3>
+<p data-key="service-brand-desc">Designing a professional visual identity that helps the brand stand out.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="workflow">
+
+<div class="container">
+
+<div class="section-title">
+<span data-key="workflow-label">Work Journey</span>
+<h2 data-key="workflow-title">How We Work Inside Yamo</h2>
+<p data-key="workflow-desc">
+A professional workflow system that ensures fast execution and high production quality at every stage.
+</p>
+</div>
+
+<div class="timeline">
+
+<div class="step">
+<div class="step-number">1</div>
+<div>
+<h3 data-key="step1-title">Client Communication</h3>
+<p data-key="step1-desc">The client sends project details to the customer service team.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">2</div>
+<div>
+<h3 data-key="step2-title">Project Review</h3>
+<p data-key="step2-desc">The idea is analyzed and requirements are prepared and forwarded to management.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">3</div>
+<div>
+<h3 data-key="step3-title">Task Distribution</h3>
+<p data-key="step3-desc">The management team distributes the project to the relevant departments.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">4</div>
+<div>
+<h3 data-key="step4-title">Script Writing</h3>
+<p data-key="step4-desc">The writing department turns the idea into a professional script ready for execution.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">5</div>
+<div>
+<h3 data-key="step5-title">Production Plan</h3>
+<p data-key="step5-desc">A detailed shooting, execution, and production plan is prepared.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">6</div>
+<div>
+<h3 data-key="step6-title">Production Execution</h3>
+<p data-key="step6-desc">The client sends materials or filming begins according to the set plan.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">7</div>
+<div>
+<h3 data-key="step7-title">Yamo Editors</h3>
+<p data-key="step7-desc">Editing and final production are executed with necessary effects added.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">8</div>
+<div>
+<h3 data-key="step8-title">Social Media</h3>
+<p data-key="step8-desc">Content is prepared for publishing or advertising campaigns are launched.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">9</div>
+<div>
+<h3 data-key="step9-title">Project Delivery</h3>
+<p data-key="step9-desc">The final version is delivered to the client with the highest possible quality.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="departments">
+
+<div class="container">
+
+<div class="section-title">
+<span data-key="dept-label">Internal Departments</span>
+<h2 data-key="dept-title">Work Teams Inside Yamo</h2>
+</div>
+
+<div class="departments">
+
+<div class="department">
+<h3>Yamo Managers</h3>
+<p data-key="dept-managers">Project management, task distribution, and full workflow follow-up.</p>
+</div>
+
+<div class="department">
+<h3>Yamo Customer Services</h3>
+<p data-key="dept-cs">Communicating with clients, receiving requests, and following up on execution.</p>
+</div>
+
+<div class="department">
+<h3>Yamo Writers</h3>
+<p data-key="dept-writers">Writing scripts, marketing ideas, and creating text content.</p>
+</div>
+
+<div class="department">
+<h3>Yamo Directors</h3>
+<p data-key="dept-directors">Preparing shooting plans, directing, and organizing visual execution.</p>
+</div>
+
+<div class="department">
+<h3>Yamo Editors</h3>
+<p data-key="dept-editors">Editing, final production, and improving video quality.</p>
+</div>
+
+<div class="department">
+<h3>Yamo Social Media</h3>
+<p data-key="dept-social">Publishing management, advertising, and digital performance analysis.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio">
+
+<div class="container">
+
+<div class="section-title">
+<span data-key="portfolio-label">Our Work</span>
+<h2 data-key="portfolio-title">Samples of Our Projects</h2>
+</div>
+
+<div class="portfolio">
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200" alt="" loading="lazy">
+<div class="overlay">
+<span>Commercial Ads</span>
+<h3 data-key="project1">Professional ads for brands</h3>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200" alt="" loading="lazy">
+<div class="overlay">
+<span>Social Media</span>
+<h3 data-key="project2">Modern social media content</h3>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200" alt="" loading="lazy">
+<div class="overlay">
+<span>Branding</span>
+<h3 data-key="project3">Building visual identity for companies</h3>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="pricing">
+
+<div class="container">
+
+<div class="section-title">
+<span data-key="pricing-label">Packages</span>
+<h2 data-key="pricing-title">Choose What Suits Your Project</h2>
+<p data-key="pricing-desc">
+Prices vary depending on project size and execution nature.
+</p>
+</div>
+
+<div class="pricing">
+
+<div class="price-card">
+<h3 data-key="plan-starter">Starter</h3>
+<div class="price">$8+</div>
+<p data-key="plan-starter-desc">Suitable for small projects and beginner content creators.</p>
+<ul>
+<li data-key="plan-starter-1">Simple script</li>
+<li data-key="plan-starter-2">Professional editing</li>
+<li data-key="plan-starter-3">Basic revisions</li>
+</ul>
+<a href="#contact" class="btn btn-main" data-key="btn-start">Start Now</a>
+</div>
+
+<div class="price-card featured">
+<h3 data-key="plan-pro">Professional</h3>
+<div class="price">$25+</div>
+<p data-key="plan-pro-desc">A complete solution for brands and content creators.</p>
+<ul>
+<li data-key="plan-pro-1">Full production</li>
+<li data-key="plan-pro-2">Advanced editing</li>
+<li data-key="plan-pro-3">Content management</li>
+</ul>
+<a href="#contact" class="btn btn-main" data-key="btn-start">Start Now</a>
+</div>
+
+<div class="price-card">
+<h3 data-key="plan-business">Business</h3>
+<div class="price" data-key="price-custom">Custom</div>
+<p data-key="plan-business-desc">For companies and large advertising campaigns.</p>
+<ul>
+<li data-key="plan-business-1">Dedicated team</li>
+<li data-key="plan-business-2">Paid advertising</li>
+<li data-key="plan-business-3">Full marketing plan</li>
+</ul>
+<a href="#contact" class="btn btn-main" data-key="btn-contact">Contact Us</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<span data-key="testimonials-label">Client Reviews</span>
+<h2 data-key="testimonials-title">What Our Clients Say</h2>
+</div>
+
+<div class="testimonials">
+
+<div class="testimonial">
+<p data-key="testimonial1">
+The professionalism was very high and execution was faster than expected, and the final video was excellent.
+</p>
+<h4>Ahmed Khaled</h4>
+</div>
+
+<div class="testimonial">
+<p data-key="testimonial2">
+A very organized and cooperative team. They understood my idea from the first time and delivered strong work.
+</p>
+<h4>Mohamed Alaa</h4>
+</div>
+
+<div class="testimonial">
+<p data-key="testimonial3">
+The best thing about Yamo is attention to detail and the quality of editing and directing.
+</p>
+<h4>Omar Hesham</h4>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="contact-box">
+
+<h2 data-key="remote-title">We Work with Clients from Anywhere</h2>
+
+<p data-key="remote-desc">
+Yamo provides all its services remotely. You can start your project, communicate with us, and complete all work online easily and professionally.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<div class="contact-box">
+
+<h2 data-key="contact-title">Start Your Project Now</h2>
+
+<p data-key="contact-desc">
+If you are looking for professional content, a strong identity, and real reach, the Yamo team is ready to work with you.
+</p>
+
+<div class="contact-links">
+
+<a href="https://wa.me/201559558783" target="_blank">
+<i class="fa-brands fa-whatsapp"></i>
+<span data-key="contact-whatsapp">WhatsApp</span>
+</a>
+
+<a href="https://www.facebook.com/share/18cNChDaR3/" target="_blank">
+<i class="fa-brands fa-facebook-f"></i>
+<span data-key="contact-facebook">Facebook</span>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<div class="container">
+&copy; 2026 Yamo &mdash; <span data-key="footer-rights">All Rights Reserved</span>
+</div>
+</footer>
+
+<script>
+var translations = {
+  en: {
+    "nav-services": "Services",
+    "nav-workflow": "Workflow",
+    "nav-departments": "Departments",
+    "nav-portfolio": "Portfolio",
+    "nav-pricing": "Pricing",
+    "nav-contact": "Contact",
+    "hero-badge": "Content Production & Social Media Management Company",
+    "hero-title-1": "We create content that",
+    "hero-title-2": "catches attention",
+    "hero-title-3": "and makes",
+    "hero-title-4": "impact",
+    "hero-desc": "Yamo is a company specialized in digital content creation, creative production, and social media management. We help individuals and brands turn their ideas into professional content that attracts audiences and achieves real reach.",
+    "hero-btn-start": "Start Your Project",
+    "hero-btn-watch": "View Our Work",
+    "services-label": "Our Services",
+    "services-title": "Integrated Digital Solutions",
+    "services-desc": "We provide professional services that help brands and content creators build a strong presence and achieve real results.",
+    "service-video": "Video Production",
+    "service-video-desc": "Producing short and long videos with professional quality suitable for modern platforms.",
+    "service-script": "Script Writing",
+    "service-script-desc": "Writing marketing and creative scripts that match the brand identity and target audience.",
+    "service-edit": "Professional Editing",
+    "service-edit-desc": "Fast and modern editing with attractive effects and transitions suitable for social media.",
+    "service-social": "Social Media Management",
+    "service-social-desc": "Managing pages and creating a comprehensive content plan for publishing and engagement.",
+    "service-ads": "Paid Advertising",
+    "service-ads-desc": "Launching and managing advertising campaigns to achieve the best reach and results.",
+    "service-brand": "Visual Identity",
+    "service-brand-desc": "Designing a professional visual identity that helps the brand stand out.",
+    "workflow-label": "Work Journey",
+    "workflow-title": "How We Work Inside Yamo",
+    "workflow-desc": "A professional workflow system that ensures fast execution and high production quality at every stage.",
+    "step1-title": "Client Communication",
+    "step1-desc": "The client sends project details to the customer service team.",
+    "step2-title": "Project Review",
+    "step2-desc": "The idea is analyzed and requirements are prepared and forwarded to management.",
+    "step3-title": "Task Distribution",
+    "step3-desc": "The management team distributes the project to the relevant departments.",
+    "step4-title": "Script Writing",
+    "step4-desc": "The writing department turns the idea into a professional script ready for execution.",
+    "step5-title": "Production Plan",
+    "step5-desc": "A detailed shooting, execution, and production plan is prepared.",
+    "step6-title": "Production Execution",
+    "step6-desc": "The client sends materials or filming begins according to the set plan.",
+    "step7-title": "Yamo Editors",
+    "step7-desc": "Editing and final production are executed with necessary effects added.",
+    "step8-title": "Social Media",
+    "step8-desc": "Content is prepared for publishing or advertising campaigns are launched.",
+    "step9-title": "Project Delivery",
+    "step9-desc": "The final version is delivered to the client with the highest possible quality.",
+    "dept-label": "Internal Departments",
+    "dept-title": "Work Teams Inside Yamo",
+    "dept-managers": "Project management, task distribution, and full workflow follow-up.",
+    "dept-cs": "Communicating with clients, receiving requests, and following up on execution.",
+    "dept-writers": "Writing scripts, marketing ideas, and creating text content.",
+    "dept-directors": "Preparing shooting plans, directing, and organizing visual execution.",
+    "dept-editors": "Editing, final production, and improving video quality.",
+    "dept-social": "Publishing management, advertising, and digital performance analysis.",
+    "portfolio-label": "Our Work",
+    "portfolio-title": "Samples of Our Projects",
+    "project1": "Professional ads for brands",
+    "project2": "Modern social media content",
+    "project3": "Building visual identity for companies",
+    "pricing-label": "Packages",
+    "pricing-title": "Choose What Suits Your Project",
+    "pricing-desc": "Prices vary depending on project size and execution nature.",
+    "plan-starter": "Starter",
+    "plan-starter-desc": "Suitable for small projects and beginner content creators.",
+    "plan-starter-1": "Simple script",
+    "plan-starter-2": "Professional editing",
+    "plan-starter-3": "Basic revisions",
+    "plan-pro": "Professional",
+    "plan-pro-desc": "A complete solution for brands and content creators.",
+    "plan-pro-1": "Full production",
+    "plan-pro-2": "Advanced editing",
+    "plan-pro-3": "Content management",
+    "plan-business": "Business",
+    "plan-business-desc": "For companies and large advertising campaigns.",
+    "plan-business-1": "Dedicated team",
+    "plan-business-2": "Paid advertising",
+    "plan-business-3": "Full marketing plan",
+    "price-custom": "Custom",
+    "btn-start": "Start Now",
+    "btn-contact": "Contact Us",
+    "testimonials-label": "Client Reviews",
+    "testimonials-title": "What Our Clients Say",
+    "testimonial1": "The professionalism was very high and execution was faster than expected, and the final video was excellent.",
+    "testimonial2": "A very organized and cooperative team. They understood my idea from the first time and delivered strong work.",
+    "testimonial3": "The best thing about Yamo is attention to detail and the quality of editing and directing.",
+    "remote-title": "We Work with Clients from Anywhere",
+    "remote-desc": "Yamo provides all its services remotely. You can start your project, communicate with us, and complete all work online easily and professionally.",
+    "contact-title": "Start Your Project Now",
+    "contact-desc": "If you are looking for professional content, a strong identity, and real reach, the Yamo team is ready to work with you.",
+    "contact-whatsapp": "WhatsApp",
+    "contact-facebook": "Facebook",
+    "footer-rights": "All Rights Reserved"
+  },
+  ar: {
+    "nav-services": "خدماتنا",
+    "nav-workflow": "رحلة العمل",
+    "nav-departments": "الأقسام",
+    "nav-portfolio": "أعمالنا",
+    "nav-pricing": "الباقات",
+    "nav-contact": "تواصل معنا",
+    "hero-badge": "شركة إنتاج محتوى وإدارة سوشيال ميديا",
+    "hero-title-1": "نصنع محتوى",
+    "hero-title-2": "يلفت الانتباه",
+    "hero-title-3": "ويصنع",
+    "hero-title-4": "التأثير",
+    "hero-desc": "Yamo شركة متخصصة في صناعة المحتوى الرقمي والإنتاج الإبداعي وإدارة السوشيال ميديا، نساعد الأفراد والعلامات التجارية على تحويل أفكارهم إلى محتوى احترافي يجذب الجمهور ويحقق الانتشار الحقيقي.",
+    "hero-btn-start": "ابدأ مشروعك",
+    "hero-btn-watch": "شاهد أعمالنا",
+    "services-label": "خدماتنا",
+    "services-title": "حلول رقمية متكاملة",
+    "services-desc": "نقدم خدمات احترافية تساعد العلامات التجارية وصناع المحتوى على بناء حضور قوي وتحقيق نتائج حقيقية.",
+    "service-video": "إنتاج الفيديوهات",
+    "service-video-desc": "إنتاج فيديوهات قصيرة وطويلة بجودة احترافية تناسب المنصات الحديثة.",
+    "service-script": "كتابة السكريبت",
+    "service-script-desc": "كتابة سكريبتات تسويقية وإبداعية تناسب الهوية والجمهور المستهدف.",
+    "service-edit": "المونتاج الاحترافي",
+    "service-edit-desc": "مونتاج سريع وحديث مع مؤثرات وانتقالات جذابة تناسب السوشيال ميديا.",
+    "service-social": "إدارة السوشيال ميديا",
+    "service-social-desc": "إدارة الصفحات وصناعة خطة محتوى متكاملة للنشر والتفاعل.",
+    "service-ads": "الإعلانات الممولة",
+    "service-ads-desc": "إطلاق وإدارة الحملات الإعلانية لتحقيق أفضل وصول ونتائج.",
+    "service-brand": "الهوية البصرية",
+    "service-brand-desc": "تصميم هوية بصرية احترافية تساعد العلامة التجارية على التميز.",
+    "workflow-label": "رحلة العمل",
+    "workflow-title": "كيف نعمل داخل Yamo",
+    "workflow-desc": "نظام عمل احترافي يضمن سرعة التنفيذ وجودة الإنتاج في كل مرحلة.",
+    "step1-title": "التواصل مع العميل",
+    "step1-desc": "يقوم العميل بإرسال تفاصيل المشروع لفريق خدمة العملاء.",
+    "step2-title": "مراجعة المشروع",
+    "step2-desc": "يتم تحليل الفكرة وتجهيز المتطلبات وتحويلها للإدارة.",
+    "step3-title": "توزيع المهام",
+    "step3-desc": "يقوم فريق الإدارة بتوزيع المشروع على الأقسام المختصة.",
+    "step4-title": "كتابة السكريبت",
+    "step4-desc": "قسم الكتابة يحول الفكرة إلى سكريبت احترافي جاهز للتنفيذ.",
+    "step5-title": "خطة الإخراج",
+    "step5-desc": "يتم إعداد خطة التصوير والتنفيذ والإخراج بشكل دقيق.",
+    "step6-title": "تنفيذ الإنتاج",
+    "step6-desc": "العميل يرسل المواد أو يبدأ التصوير حسب الخطة المحددة.",
+    "step7-title": "Yamo Editors",
+    "step7-desc": "تنفيذ المونتاج والإنتاج النهائي وإضافة المؤثرات اللازمة.",
+    "step8-title": "السوشيال ميديا",
+    "step8-desc": "تجهيز المحتوى للنشر أو تشغيل الحملات الإعلانية.",
+    "step9-title": "تسليم المشروع",
+    "step9-desc": "تسليم النسخة النهائية للعميل بأعلى جودة ممكنة.",
+    "dept-label": "الأقسام الداخلية",
+    "dept-title": "فرق العمل داخل Yamo",
+    "dept-managers": "إدارة المشاريع وتوزيع المهام ومتابعة سير العمل بالكامل.",
+    "dept-cs": "التواصل مع العملاء واستقبال الطلبات ومتابعة التنفيذ.",
+    "dept-writers": "كتابة السكريبتات والأفكار التسويقية وصناعة المحتوى النصي.",
+    "dept-directors": "إعداد خطط التصوير والإخراج وتنظيم التنفيذ البصري.",
+    "dept-editors": "المونتاج والإنتاج النهائي وتحسين جودة الفيديوهات.",
+    "dept-social": "إدارة النشر والإعلانات وتحليل الأداء الرقمي.",
+    "portfolio-label": "أعمالنا",
+    "portfolio-title": "نماذج من مشاريعنا",
+    "project1": "إعلانات احترافية للعلامات التجارية",
+    "project2": "محتوى سوشيال ميديا حديث",
+    "project3": "بناء الهوية البصرية للشركات",
+    "pricing-label": "الباقات",
+    "pricing-title": "اختر ما يناسب مشروعك",
+    "pricing-desc": "الأسعار تختلف حسب حجم المشروع وطبيعة التنفيذ.",
+    "plan-starter": "Starter",
+    "plan-starter-desc": "مناسبة للمشاريع الصغيرة وصناع المحتوى المبتدئين.",
+    "plan-starter-1": "سكريبت بسيط",
+    "plan-starter-2": "مونتاج احترافي",
+    "plan-starter-3": "تعديلات أساسية",
+    "plan-pro": "Professional",
+    "plan-pro-desc": "حل متكامل للعلامات التجارية وصناع المحتوى.",
+    "plan-pro-1": "إنتاج كامل",
+    "plan-pro-2": "مونتاج متقدم",
+    "plan-pro-3": "إدارة محتوى",
+    "plan-business": "Business",
+    "plan-business-desc": "للشركات والحملات الإعلانية الكبيرة.",
+    "plan-business-1": "فريق مخصص",
+    "plan-business-2": "إعلانات ممولة",
+    "plan-business-3": "خطة تسويقية كاملة",
+    "price-custom": "Custom",
+    "btn-start": "ابدأ الآن",
+    "btn-contact": "تواصل معنا",
+    "testimonials-label": "آراء العملاء",
+    "testimonials-title": "ماذا يقول عملاؤنا",
+    "testimonial1": "التعامل احترافي جدًا والتنفيذ كان أسرع مما توقعت، والفيديو النهائي كان ممتاز.",
+    "testimonial2": "فريق مرتب ومتعاون جدًا وفهموا فكرتي من أول مرة وطلع الشغل بشكل قوي.",
+    "testimonial3": "أفضل شيء في Yamo هو الاهتمام بالتفاصيل وجودة المونتاج والإخراج.",
+    "remote-title": "نعمل مع العملاء من أي مكان",
+    "remote-desc": "Yamo تقدم خدماتها بالكامل عن بُعد، ويمكنك بدء مشروعك والتواصل معنا وتنفيذ العمل بالكامل أونلاين بسهولة واحترافية.",
+    "contact-title": "ابدأ مشروعك الآن",
+    "contact-desc": "إذا كنت تبحث عن محتوى احترافي وهوية قوية وانتشار حقيقي، فريق Yamo جاهز للعمل معك.",
+    "contact-whatsapp": "واتساب",
+    "contact-facebook": "فيسبوك",
+    "footer-rights": "جميع الحقوق محفوظة"
+  }
+};
+
+function setLang(lang) {
+  if (lang !== 'en' && lang !== 'ar') return;
+
+  if (lang === 'ar') {
+    document.body.classList.add('arabic-mode');
+  } else {
+    document.body.classList.remove('arabic-mode');
+  }
+
+  var btnEn = document.getElementById('btn-en');
+  var btnAr = document.getElementById('btn-ar');
+  if (btnEn) btnEn.classList.toggle('active', lang === 'en');
+  if (btnAr) btnAr.classList.toggle('active', lang === 'ar');
+
+  var elements = document.querySelectorAll('[data-key]');
+  for (var i = 0; i < elements.length; i++) {
+    var el = elements[i];
+    var key = el.getAttribute('data-key');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  }
+
+  try {
+    localStorage.setItem('yamo-lang', lang);
+  } catch(e) {}
+}
+
+// Load saved language
+var savedLang = '';
+try {
+  savedLang = localStorage.getItem('yamo-lang');
+} catch(e) {}
+
+if (savedLang === 'ar') {
+  setLang('ar');
+} else {
+  setLang('en');
+}
+
+// Mobile menu toggle
+function toggleMobileMenu() {
+  var navLinks = document.querySelector('.nav-links');
+  if (!navLinks) return;
+  if (navLinks.style.display === 'flex') {
+    navLinks.style.display = 'none';
+  } else {
+    navLinks.style.display = 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '60px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'rgba(10,12,18,.95)';
+    navLinks.style.padding = '20px';
+    navLinks.style.gap = '16px';
+    navLinks.style.borderBottom = '1px solid rgba(255,255,255,.06)';
+    navLinks.style.backdropFilter = 'blur(20px)';
+  }
+}
+
+// Close mobile menu on link click
+var navLinksItems = document.querySelectorAll('.nav-links a');
+for (var j = 0; j < navLinksItems.length; j++) {
+  navLinksItems[j].addEventListener('click', function() {
+    if (window.innerWidth <= 768) {
+      var navLinks = document.querySelector('.nav-links');
+      if (navLinks) navLinks.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
